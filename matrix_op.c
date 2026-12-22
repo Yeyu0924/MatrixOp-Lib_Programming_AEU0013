@@ -1,4 +1,4 @@
-#include matrix_op.h
+#include "matrix_op.h"
 #include <stdio.h>
 
 void mat_mult(const double A[SIZE][SIZE], const double B[SIZE][SIZE], double C[SIZE][SIZE]) {
