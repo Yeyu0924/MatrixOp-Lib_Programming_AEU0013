@@ -1,4 +1,4 @@
-#define SIZE 3
+#include "../matrix_op.h"
 
 void mat_add(const double A[SIZE][SIZE], const double B[SIZE][SIZE], double C[SIZE][SIZE])
 {
