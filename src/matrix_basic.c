@@ -1,4 +1,4 @@
-#define SIZE 3
+#include "../matrix_op.h"
 
 void mat_transpose(const double A[SIZE][SIZE], double T[SIZE][SIZE])
 {
