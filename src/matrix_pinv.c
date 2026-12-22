@@ -1,8 +1,15 @@
-#include "../matrix_op.h"
+﻿#include "../matrix_op.h"
 
-/* 3x3 pseudo-inverse.
-   Per the header convention: when det != 0 the pseudo-inverse equals the
-   ordinary inverse; when det == 0 (singular) returns -1. */
-int mat_pinv_3x3(const double A[SIZE][SIZE], double pinv[SIZE][SIZE]) {
-    return mat_inv_3x3(A, pinv);
+int mat_pinv_3x3(const double A[SIZE][SIZE], double pinvA[SIZE][SIZE]) {
+    double At[SIZE][SIZE];
+    double AtA[SIZE][SIZE];
+    double invAtA[SIZE][SIZE];
+
+    mat_transpose(A, At);
+    mat_mult(At, A, AtA);
+    if (mat_inv_3x3(AtA, invAtA) != 0) {
+        return -1;
+    }
+    mat_mult(invAtA, At, pinvA);
+    return 0;
 }
